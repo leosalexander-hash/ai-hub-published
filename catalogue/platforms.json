@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-20",
+  "version": "2026-12-14",
   "note": "Known AI platforms with the evidence that reveals them on a machine and the route to connect each one. Adding a platform is a change to this file. Routes with verified=false are written from vendor documentation and have not been exercised through AI Hub yet; the card says so. Values of keys are never read by the scanner; only variable names.",
   "vendors": [
     { "id": "anthropic", "name": "Claude", "company": "Anthropic" },
@@ -81,8 +81,8 @@
       "installFolders": {"win32": ["{HOME}/.kimi-code/bin"]},
       "evidence": { "apps": ["Kimi Code"], "executables": ["kimi", "kimi-code"], "packages": ["@moonshot-ai/kimi-code", "kimi-code", "kimi-cli"], "configPaths": [".kimi-code/config.toml"] },
       "routes": [
-        { "label": "Sign in to Kimi International", "connectionName": "Kimi International", "method": "acp", "command": "kimi", "args": ["acp", "--region", "global"], "homeEnv": "KIMI_CODE_HOME", "auth": "signin", "verified": false, "guidance": "Needs Kimi Code's command-line program (kimi), which the scan did not find. Install it with Moonshot's installer from the Kimi Code guide, then scan again.", "docsUrl": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html", "install": { "npm": "@moonshot-ai/kimi-code", "page": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html" } },
-        { "label": "Sign in to Kimi Mainland China (mainland accounts only)", "connectionName": "Kimi Mainland China", "method": "acp", "command": "kimi", "args": ["acp", "--region", "mainland-cn"], "homeEnv": "KIMI_CODE_HOME", "auth": "signin", "verified": false, "guidance": "Needs Kimi Code's command-line program (kimi), which the scan did not find. Install it with Moonshot's installer from the Kimi Code guide, then scan again.", "docsUrl": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html", "install": { "npm": "@moonshot-ai/kimi-code", "page": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html" } },
+        { "label": "Sign in to Kimi International", "connectionName": "Kimi International", "method": "acp", "command": "kimi", "args": ["acp", "--region", "global"], "homeEnv": "KIMI_CODE_HOME", "auth": "signin", "verified": false, "guidance": "Needs Kimi Code's command-line program (kimi), which the scan did not find. Install it with Moonshot's installer from the Kimi Code guide, then scan again.", "docsUrl": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html", "install": { "npm": "@moonshot-ai/kimi-code", "page": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html" }, "terms": { "source": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/ides.html", "checked": "2026-12-14" } },
+        { "label": "Sign in to Kimi Mainland China (mainland accounts only)", "connectionName": "Kimi Mainland China", "method": "acp", "command": "kimi", "args": ["acp", "--region", "mainland-cn"], "homeEnv": "KIMI_CODE_HOME", "auth": "signin", "verified": false, "guidance": "Needs Kimi Code's command-line program (kimi), which the scan did not find. Install it with Moonshot's installer from the Kimi Code guide, then scan again.", "docsUrl": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html", "install": { "npm": "@moonshot-ai/kimi-code", "page": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html" }, "terms": { "source": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/ides.html", "checked": "2026-12-14" } },
         { "label": "Connect with your Kimi Code plan key", "method": "api", "format": "openai", "endpoint": "https://api.kimi.com/coding/v1", "models": ["kimi-for-coding"], "auth": "api-key", "connectionName": "Kimi Code (API key)", "verified": false, "docsUrl": "https://www.kimi.com/en/help/kimi-code/third-party-agents" }
       ]
     },
@@ -103,7 +103,7 @@
       "category": "agent",
       "description": "Mistral's coding agent in the terminal. AI Hub runs it through the Agent Client Protocol, signed in with your Mistral account.",
       "evidence": { "executables": ["vibe-acp", "vibe", "mistral-vibe"], "packages": ["mistral-vibe"] },
-      "routes": [{ "label": "Sign in with your Mistral account", "method": "acp", "command": "vibe-acp", "args": [], "homeEnv": "VIBE_HOME", "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.mistral.ai/vibe/code/cli/install-setup", "install": { "page": "https://docs.mistral.ai/vibe/code/cli/install-setup" } }]
+      "routes": [{ "label": "Sign in with your Mistral account", "method": "acp", "command": "vibe-acp", "args": [], "homeEnv": "VIBE_HOME", "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.mistral.ai/vibe/code/cli/install-setup", "install": { "page": "https://docs.mistral.ai/vibe/code/cli/install-setup" }, "terms": { "source": "https://docs.mistral.ai/vibe/code/use-vibe-in-other-ides", "checked": "2026-12-14" } }]
     },
     {
       "id": "groq",
@@ -252,7 +252,7 @@
       "aliases": ["qwen code"],
       "websites": ["qwenlm.github.io"],
       "evidence": { "executables": ["qwen"], "packages": ["@qwen-code/qwen-code"], "configPaths": [".qwen/settings.json"] },
-      "routes": [{ "label": "Use Qwen Code with your Coding Plan or API key", "method": "acp", "command": "qwen", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/", "install": { "npm": "@qwen-code/qwen-code", "page": "https://github.com/QwenLM/qwen-code" } }]
+      "routes": [{ "label": "Use Qwen Code with your Coding Plan or API key", "method": "acp", "command": "qwen", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/", "install": { "npm": "@qwen-code/qwen-code", "page": "https://github.com/QwenLM/qwen-code" }, "terms": { "source": "https://www.alibabacloud.com/help/en/model-studio/qwen-code", "checked": "2026-12-14" } }]
     },
     {
       "id": "zhipu",
@@ -396,10 +396,11 @@
       "vendor": "anthropic",
       "name": "Claude Code",
       "category": "agent",
-      "description": "Anthropic's coding agent. AI Hub runs it through the Agent SDK with your Claude subscription.",
+      "description": "Anthropic's coding agent. AI Hub runs it through the Agent SDK with your Anthropic API key.",
       "installFolders": {"win32": ["{HOME}/.local/bin"], "darwin": ["{HOME}/.local/bin"], "linux": ["{HOME}/.local/bin"]},
       "evidence": { "executables": ["claude"], "packages": ["@anthropic-ai/claude-code"], "configPaths": [".claude.json", ".claude/settings.json"] },
-      "routes": [{ "label": "Sign in with your Claude subscription", "method": "claude-code", "auth": "signin", "verified": true, "install": { "page": "https://code.claude.com/docs/en/setup" } }]
+      "routes": [{ "label": "Sign in with your Claude subscription", "method": "claude-code", "auth": "signin", "verified": true, "install": { "page": "https://code.claude.com/docs/en/setup" }, "terms": { "source": "https://code.claude.com/docs/en/agent-sdk/overview", "checked": "2026-12-14" }, "refused": "Anthropic does not let other apps use a Claude plan without its approval. Connect Claude with your own API key, on this same card." }],
+      "laterRoutes": [{ "label": "Use Claude Code with your Anthropic API key", "connectionName": "Claude Code (API key)", "method": "claude-code", "auth": "api-key", "kind": "api", "guidance": "Create a key in the Claude Console at console.anthropic.com. Anthropic bills its use to that key's account, not to a Claude plan.", "docsUrl": "https://code.claude.com/docs/en/agent-sdk/overview", "install": { "page": "https://code.claude.com/docs/en/setup" } }]
     },
     {
       "id": "codex",
@@ -408,7 +409,8 @@
       "category": "agent",
       "description": "OpenAI's coding agent. AI Hub runs it through its app server with your ChatGPT sign-in.",
       "evidence": { "executables": ["codex"], "packages": ["@openai/codex"], "configPaths": [".codex/config.toml"], "apps": ["OpenAI.Codex"] },
-      "routes": [{ "label": "Sign in with your ChatGPT account", "method": "codex", "auth": "signin", "verified": true, "install": { "page": "https://github.com/openai/codex/releases/latest" } }]
+      "routes": [{ "label": "Sign in with your ChatGPT account", "method": "codex", "auth": "signin", "verified": true, "install": { "page": "https://github.com/openai/codex/releases/latest" }, "terms": { "source": "https://developers.openai.com/siwc/token-sharing-open-source", "checked": "2026-12-14" }, "planSignin": { "issuer": "https://auth.openai.com", "authorize": "https://auth.openai.com/api/accounts/authorize", "token": "https://auth.openai.com/api/accounts/oauth/token", "jwks": "https://auth.openai.com/.well-known/jwks.json", "revoke": "https://auth.openai.com/api/accounts/oauth/revoke", "registerClient": "dynamic_agent_client", "scopes": "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct", "requiredScope": "chatgpt.tokens.use.direct", "resource": "https://api.openai.com/v1", "callbackPath": "/auth/callback", "nameParam": "agent_name_hint", "hostParam": "ext_agent_host_id", "tokenEnv": "ACCESS_TOKEN", "programArgs": ["-c", "model_provider=\"openai_chatgpt_plan\"", "-c", "model_providers.openai_chatgpt_plan.name=\"ChatGPT plan\"", "-c", "model_providers.openai_chatgpt_plan.base_url=\"https://api.openai.com/v1\"", "-c", "model_providers.openai_chatgpt_plan.env_key=\"ACCESS_TOKEN\"", "-c", "model_providers.openai_chatgpt_plan.wire_api=\"responses\"", "-c", "model_providers.openai_chatgpt_plan.requires_openai_auth=false", "-c", "model_providers.openai_chatgpt_plan.supports_websockets=false"], "usageUrl": "https://chatgpt.com/settings/usage" } }],
+      "laterRoutes": [{ "label": "Use Codex with your OpenAI API key", "connectionName": "Codex (API key)", "method": "codex", "auth": "api-key", "kind": "api", "guidance": "Create a key on the OpenAI Platform at platform.openai.com. OpenAI bills its use to that key's account, not to a ChatGPT plan.", "docsUrl": "https://developers.openai.com/codex/app-server", "install": { "page": "https://github.com/openai/codex/releases/latest" } }]
     },
     {
       "id": "gemini-cli",
@@ -417,7 +419,7 @@
       "category": "agent",
       "description": "Google's coding agent in the terminal. AI Hub runs it through the Agent Client Protocol.",
       "evidence": { "executables": ["gemini"], "packages": ["@google/gemini-cli"], "configPaths": [".gemini/settings.json"] },
-      "routes": [{ "label": "Sign in with your Google account in Gemini CLI", "connectionName": "Gemini CLI", "method": "acp", "command": "gemini", "args": ["--acp"], "auth": "signin", "verified": false, "refused": "Google no longer allows this sign-in for personal Google accounts. Use Antigravity instead, on this same card.", "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://geminicli.com/docs/cli/acp-mode/", "install": { "npm": "@google/gemini-cli", "page": "https://geminicli.com/docs/get-started/installation/" } }]
+      "routes": [{ "label": "Sign in with your Google account in Gemini CLI", "connectionName": "Gemini CLI", "method": "acp", "command": "gemini", "args": ["--acp"], "auth": "signin", "verified": false, "refused": "Google no longer allows this sign-in for personal Google accounts. Use Antigravity instead, on this same card.", "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://geminicli.com/docs/cli/acp-mode/", "install": { "npm": "@google/gemini-cli", "page": "https://geminicli.com/docs/get-started/installation/" }, "terms": { "source": "https://geminicli.com/docs/cli/acp-mode/", "checked": "2026-12-14" } }]
     },
     {
       "id": "copilot-cli",
@@ -426,7 +428,7 @@
       "category": "agent",
       "description": "GitHub's Copilot coding agent in the terminal, and the Copilot editor extensions. AI Hub runs the terminal agent through the Agent Client Protocol.",
       "evidence": { "executables": ["copilot", "github-copilot-cli"], "packages": ["@github/copilot"], "extensions": ["github.copilot", "github.copilot-chat"], "envVars": ["GITHUB_COPILOT_TOKEN"] },
-      "routes": [{ "label": "Sign in with your GitHub account", "method": "acp", "command": "copilot", "args": ["--acp", "--stdio"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server", "install": { "npm": "@github/copilot", "page": "https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli" } }]
+      "routes": [{ "label": "Sign in with your GitHub account", "method": "acp", "command": "copilot", "args": ["--acp", "--stdio"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server", "install": { "npm": "@github/copilot", "page": "https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli" }, "terms": { "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server", "checked": "2026-12-14" } }]
     },
     {
       "id": "aider",
@@ -435,7 +437,7 @@
       "description": "Terminal pair-programming agent.",
       "websites": ["aider.chat"],
       "evidence": { "executables": ["aider"], "packages": ["aider-chat", "aider-install"] },
-      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Aider takes its own flags. Wrap it with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://aider.chat/docs/" }]
+      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Aider takes its own flags. Wrap it with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://aider.chat/docs/", "terms": { "source": "https://aider.chat/docs/", "checked": "2026-12-14" } }]
     },
     {
       "id": "opencode",
@@ -446,8 +448,8 @@
       "installFolders": {"darwin": ["{HOME}/.opencode/bin"], "linux": ["{HOME}/.opencode/bin"]},
       "evidence": { "executables": ["opencode"], "packages": ["opencode-ai"], "configPaths": [".config/opencode/opencode.json"], "apps": ["OpenCode"] },
       "routes": [
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Run OpenCode in non-interactive mode through a wrapper that reads {model,messages} and prints {text}.", "docsUrl": "https://opencode.ai/docs/" },
-        { "label": "Connect as a coding agent", "method": "acp", "command": "opencode", "args": ["acp"], "auth": "signin", "kind": "local", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://opencode.ai/docs/acp/", "install": { "page": "https://opencode.ai/docs/" } }
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Run OpenCode in non-interactive mode through a wrapper that reads {model,messages} and prints {text}.", "docsUrl": "https://opencode.ai/docs/", "terms": { "source": "https://opencode.ai/docs/", "checked": "2026-12-14" } },
+        { "label": "Connect as a coding agent", "method": "acp", "command": "opencode", "args": ["acp"], "auth": "signin", "kind": "local", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://opencode.ai/docs/acp/", "install": { "page": "https://opencode.ai/docs/" }, "terms": { "source": "https://opencode.ai/docs/acp/", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -459,8 +461,8 @@
       "installFolders": {"win32": ["{HOME}/goose"], "darwin": ["{HOME}/.local/bin"], "linux": ["{HOME}/.local/bin"]},
       "evidence": { "executables": ["goose"], "apps": ["Goose"], "configPaths": ["Block/goose/config/config.yaml"] },
       "routes": [
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Goose supports headless runs. Wrap it with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://block.github.io/goose/" },
-        { "label": "Connect as a coding agent", "method": "acp", "command": "goose", "args": ["acp"], "auth": "signin", "kind": "local", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://goose-docs.ai/docs/gdk/acp/zed/", "install": { "page": "https://goose-docs.ai/docs/quickstart" } }
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Goose supports headless runs. Wrap it with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://block.github.io/goose/", "terms": { "source": "https://block.github.io/goose/", "checked": "2026-12-14" } },
+        { "label": "Connect as a coding agent", "method": "acp", "command": "goose", "args": ["acp"], "auth": "signin", "kind": "local", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://goose-docs.ai/docs/gdk/acp/zed/", "install": { "page": "https://goose-docs.ai/docs/quickstart" }, "terms": { "source": "https://goose-docs.ai/docs/gdk/acp/zed/", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -471,7 +473,7 @@
       "websites": ["cursor.com"],
       "installFolders": {"win32": ["{LOCALAPPDATA}/cursor-agent"], "darwin": ["{HOME}/.local/bin"], "linux": ["{HOME}/.local/bin"]},
       "evidence": { "apps": ["Cursor"], "executables": ["cursor", "cursor-agent", "agent"], "configPaths": [".cursor/mcp.json"] },
-      "routes": [{ "label": "Sign in with your Cursor account", "method": "acp", "command": "agent", "args": ["acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://cursor.com/docs/cli/acp", "install": { "page": "https://cursor.com/docs/cli/installation" } }]
+      "routes": [{ "label": "Sign in with your Cursor account", "method": "acp", "command": "agent", "args": ["acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://cursor.com/docs/cli/acp", "install": { "page": "https://cursor.com/docs/cli/installation" }, "terms": { "source": "https://cursor.com/docs/cli/acp", "checked": "2026-12-14" } }]
     },
     {
       "id": "windsurf",
@@ -527,8 +529,8 @@
       "websites": ["www.augmentcode.com", "docs.augmentcode.com"],
       "evidence": { "extensions": ["augment.vscode-augment"], "executables": ["auggie"], "packages": ["@augmentcode/auggie"] },
       "routes": [
-        { "label": "Use the Auggie CLI as a bridge", "method": "cli", "auth": "manual", "guidance": "Wrap auggie with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://docs.augmentcode.com" },
-        { "label": "Sign in with your Augment account", "method": "acp", "command": "auggie", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.augmentcode.com/cli/acp", "install": { "npm": "@augmentcode/auggie", "page": "https://docs.augmentcode.com/cli/overview" } }
+        { "label": "Use the Auggie CLI as a bridge", "method": "cli", "auth": "manual", "guidance": "Wrap auggie with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://docs.augmentcode.com", "terms": { "source": "https://docs.augmentcode.com/cli/acp/clients", "checked": "2026-12-14" } },
+        { "label": "Sign in with your Augment account", "method": "acp", "command": "auggie", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.augmentcode.com/cli/acp", "install": { "npm": "@augmentcode/auggie", "page": "https://docs.augmentcode.com/cli/overview" }, "terms": { "source": "https://docs.augmentcode.com/cli/acp/clients", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -538,7 +540,7 @@
       "description": "Sourcegraph's coding agent CLI.",
       "websites": ["ampcode.com"],
       "evidence": { "executables": ["amp"], "packages": ["@sourcegraph/amp"] },
-      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap amp's execute mode with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://ampcode.com/manual" }]
+      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap amp's execute mode with a script that reads {model,messages} and prints {text}.", "docsUrl": "https://ampcode.com/manual", "terms": { "source": "https://ampcode.com/docs/cli/execute-mode", "checked": "2026-12-14" } }]
     },
     {
       "id": "antigravity-cli",
@@ -560,8 +562,8 @@
             "model": "--model",
             "models": { "args": ["models"] },
             "signin": { "args": [] }
-          } },
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap agy with a script that reads {model,messages} and prints {text}." }
+          }, "terms": { "source": "https://antigravity.google/docs/faq/", "checked": "2026-12-14" } },
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap agy with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://antigravity.google/docs/faq/", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -573,8 +575,8 @@
       "installFolders": {"win32": ["{LOCALAPPDATA}/devin/cli/bin"], "darwin": ["{HOME}/.local/bin"], "linux": ["{HOME}/.local/bin"]},
       "aliases": ["devin"], "evidence": { "executables": ["devin"], "configPaths": [".config/devin/config.json", "devin/config.json"] },
       "routes": [
-        { "label": "Sign in with your Devin account", "method": "acp", "command": "devin", "args": ["acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.devin.ai/cli/reference/commands", "install": { "page": "https://docs.devin.ai/cli" } },
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap devin with a script that reads {model,messages} and prints {text}." }
+        { "label": "Sign in with your Devin account", "method": "acp", "command": "devin", "args": ["acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.devin.ai/cli/reference/commands", "install": { "page": "https://docs.devin.ai/cli" }, "terms": { "source": "https://docs.devin.ai/cli/acp/zed", "checked": "2026-12-14" } },
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap devin with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://docs.devin.ai/cli/acp/zed", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -585,8 +587,8 @@
       "websites": ["factory.com", "docs.factory.com", "app.factory.ai"],
       "aliases": ["factory droid"], "evidence": { "executables": ["droid"], "configPaths": [".factory/settings.json"] },
       "routes": [
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap droid with a script that reads {model,messages} and prints {text}." },
-        { "label": "Sign in with your Factory account", "method": "acp", "command": "droid", "args": ["exec", "--output-format", "acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.factory.ai/integrations/jetbrains", "install": { "npm": "droid", "page": "https://docs.factory.com/reference/cli-reference" } }
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap droid with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://docs.factory.com/droid-exec/overview", "checked": "2026-12-14" } },
+        { "label": "Sign in with your Factory account", "method": "acp", "command": "droid", "args": ["exec", "--output-format", "acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.factory.ai/integrations/jetbrains", "install": { "npm": "droid", "page": "https://docs.factory.com/reference/cli-reference" }, "terms": { "source": "https://docs.factory.ai/integrations/jetbrains", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -598,8 +600,8 @@
       "installFolders": {"win32": ["{HOME}/.grok/bin"], "darwin": ["{HOME}/.grok/bin"], "linux": ["{HOME}/.grok/bin"]},
       "evidence": { "executables": ["grok"], "configPaths": [".grok/config.toml"] },
       "routes": [
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap grok with a script that reads {model,messages} and prints {text}." },
-        { "label": "Sign in with your xAI account", "method": "acp", "command": "grok", "args": ["agent", "stdio"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.x.ai/build/overview", "install": { "page": "https://docs.x.ai/build/overview" } }
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap grok with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://docs.grok.com/build/cli/headless-scripting", "checked": "2026-12-14" } },
+        { "label": "Sign in with your xAI account", "method": "acp", "command": "grok", "args": ["agent", "stdio"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.x.ai/build/overview", "install": { "page": "https://docs.x.ai/build/overview" }, "terms": { "source": "https://docs.x.ai/build/overview", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -611,8 +613,8 @@
       "installFolders": {"win32": ["{LOCALAPPDATA}/hermes/bin"], "darwin": ["{HOME}/.local/bin"], "linux": ["{HOME}/.local/bin"]},
       "aliases": ["hermes-agent"], "evidence": { "executables": ["hermes"], "configPaths": [".hermes/config.yaml"] },
       "routes": [
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap hermes with a script that reads {model,messages} and prints {text}." },
-        { "label": "Connect as a coding agent", "method": "acp", "command": "hermes", "args": ["acp"], "auth": "signin", "kind": "local", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://hermes-agent.nousresearch.com/docs/user-guide/features/acp", "install": { "page": "https://hermes-agent.nousresearch.com/docs/getting-started/installation" } }
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap hermes with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://hermes-agent.nousresearch.com/docs/user-guide/features/acp", "checked": "2026-12-14" } },
+        { "label": "Connect as a coding agent", "method": "acp", "command": "hermes", "args": ["acp"], "auth": "signin", "kind": "local", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://hermes-agent.nousresearch.com/docs/user-guide/features/acp", "install": { "page": "https://hermes-agent.nousresearch.com/docs/getting-started/installation" }, "terms": { "source": "https://hermes-agent.nousresearch.com/docs/user-guide/features/acp", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -624,8 +626,8 @@
       "websites": ["kiro.dev", "cli.kiro.dev"],
       "aliases": ["kiro"], "evidence": { "executables": ["kiro-cli"] },
       "routes": [
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap kiro-cli with a script that reads {model,messages} and prints {text}." },
-        { "label": "Sign in with your Kiro account", "method": "acp", "command": "kiro-cli", "args": ["acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://kiro.dev/docs/cli/acp/", "install": { "page": "https://kiro.dev/cli/" } }
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap kiro-cli with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://kiro.dev/docs/cli/acp/", "checked": "2026-12-14" } },
+        { "label": "Sign in with your Kiro account", "method": "acp", "command": "kiro-cli", "args": ["acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://kiro.dev/docs/cli/acp/", "install": { "page": "https://kiro.dev/cli/" }, "terms": { "source": "https://kiro.dev/docs/cli/acp/", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -635,7 +637,7 @@
       "description": "Letta's terminal agent with persistent memory.",
       "websites": ["www.letta.com", "docs.letta.com"],
       "aliases": ["letta"], "evidence": { "executables": ["letta"], "packages": ["@letta-ai/letta-code"], "configPaths": [".letta/settings.json"] },
-      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap letta with a script that reads {model,messages} and prints {text}." }]
+      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap letta with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://docs.letta.com/", "checked": "2026-12-14" } }]
     },
     {
       "id": "mastracode",
@@ -644,7 +646,7 @@
       "description": "Mastra's terminal coding agent.",
       "websites": ["code.mastra.ai", "mastra.ai"],
       "aliases": ["mastra code"], "evidence": { "executables": ["mastracode"], "packages": ["mastracode"] },
-      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap mastracode with a script that reads {model,messages} and prints {text}." }]
+      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap mastracode with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://code.mastra.ai/", "checked": "2026-12-14" } }]
     },
     {
       "id": "pi",
@@ -653,7 +655,7 @@
       "description": "Pi coding agent for the terminal, extended with TypeScript extensions.",
       "websites": ["pi.dev"],
       "aliases": ["pi coding agent"], "evidence": { "executables": ["pi"], "packages": ["@earendil-works/pi-coding-agent"] },
-      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap pi with a script that reads {model,messages} and prints {text}." }]
+      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap pi with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://pi.dev/", "checked": "2026-12-14" } }]
     },
     {
       "id": "omp",
@@ -662,7 +664,7 @@
       "description": "Pi-based terminal agent (omp).",
       "websites": ["omp.sh"],
       "aliases": ["oh-my-pi"], "evidence": { "executables": ["omp"] },
-      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap omp with a script that reads {model,messages} and prints {text}." }]
+      "routes": [{ "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap omp with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://omp.sh/", "checked": "2026-12-14" } }]
     },
     {
       "id": "qodercli",
@@ -672,9 +674,9 @@
       "websites": ["qoder.com", "docs.qoder.com"],
       "aliases": ["qoder"], "evidence": { "executables": ["qoder", "qodercn", "qodercli", "qoderclicn"], "configPaths": [".qoder/settings.json"] },
       "routes": [
-        { "label": "Sign in with your Qoder account", "connectionName": "Qoder", "method": "acp", "command": "qoder", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.qoder.com/cli/cli-reference", "install": { "page": "https://docs.qoder.com/cli/installation" } },
-        { "label": "Sign in with your Qoder China account", "connectionName": "Qoder China", "method": "acp", "command": "qodercn", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.qoder.cn/cli/acp" },
-        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap qodercli with a script that reads {model,messages} and prints {text}." }
+        { "label": "Sign in with your Qoder account", "connectionName": "Qoder", "method": "acp", "command": "qoder", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.qoder.com/cli/cli-reference", "install": { "page": "https://docs.qoder.com/cli/installation" }, "terms": { "source": "https://docs.qoder.com/cli/acp", "checked": "2026-12-14" } },
+        { "label": "Sign in with your Qoder China account", "connectionName": "Qoder China", "method": "acp", "command": "qodercn", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://docs.qoder.cn/cli/acp", "terms": { "source": "https://docs.qoder.com/cli/acp", "checked": "2026-12-14" } },
+        { "label": "Use as a CLI bridge", "method": "cli", "auth": "manual", "guidance": "Wrap qodercli with a script that reads {model,messages} and prints {text}.", "terms": { "source": "https://docs.qoder.com/cli/acp", "checked": "2026-12-14" } }
       ]
     },
     {
@@ -711,7 +713,7 @@
       "category": "desktop",
       "description": "Anthropic's desktop app. Its MCP servers are read from its config.",
       "evidence": { "apps": ["Claude"], "configPaths": ["Claude/claude_desktop_config.json"] },
-      "routes": [{ "label": "Use Claude Code or the API instead", "method": "claude-code", "auth": "manual", "guidance": "The desktop app has no local API. Claude Code uses the same subscription and can be connected here; its MCP servers are listed separately." }]
+      "routes": [{ "label": "Use Claude Code or the API instead", "method": "claude-code", "auth": "manual", "guidance": "The desktop app has no local API. Connect Claude with your Anthropic API key instead, through Claude Code or the API on this card; its MCP servers are listed separately.", "terms": { "source": "https://code.claude.com/docs/en/agent-sdk/overview", "checked": "2026-12-14" } }]
     },
     {
       "id": "copilot-desktop",
