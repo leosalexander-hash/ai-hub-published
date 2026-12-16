@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14",
+  "version": "2026-12-16.1",
   "note": "Known AI platforms with the evidence that reveals them on a machine and the route to connect each one. Adding a platform is a change to this file. Routes with verified=false are written from vendor documentation and have not been exercised through AI Hub yet; the card says so. Values of keys are never read by the scanner; only variable names.",
   "vendors": [
     { "id": "anthropic", "name": "Claude", "company": "Anthropic" },
@@ -396,10 +396,10 @@
       "vendor": "anthropic",
       "name": "Claude Code",
       "category": "agent",
-      "description": "Anthropic's coding agent. AI Hub runs it through the Agent SDK with your Anthropic API key.",
+      "description": "Anthropic's coding agent. AI Hub runs it through the Agent SDK with your Claude subscription or your Anthropic API key.",
       "installFolders": {"win32": ["{HOME}/.local/bin"], "darwin": ["{HOME}/.local/bin"], "linux": ["{HOME}/.local/bin"]},
       "evidence": { "executables": ["claude"], "packages": ["@anthropic-ai/claude-code"], "configPaths": [".claude.json", ".claude/settings.json"] },
-      "routes": [{ "label": "Sign in with your Claude subscription", "method": "claude-code", "auth": "signin", "verified": true, "install": { "page": "https://code.claude.com/docs/en/setup" }, "terms": { "source": "https://code.claude.com/docs/en/agent-sdk/overview", "checked": "2026-12-14" }, "refused": "Anthropic does not let other apps use a Claude plan without its approval. Connect Claude with your own API key, on this same card." }],
+      "routes": [{ "label": "Sign in with your Claude subscription", "method": "claude-code", "auth": "signin", "verified": true, "refused": "Needs Claude Code on this computer and an updated version of this app, which opens Claude Code's own sign-in window.", "install": { "page": "https://code.claude.com/docs/en/setup" }, "terms": { "source": "https://code.claude.com/docs/en/legal-and-compliance", "checked": "2026-12-16" } }],
       "laterRoutes": [{ "label": "Use Claude Code with your Anthropic API key", "connectionName": "Claude Code (API key)", "method": "claude-code", "auth": "api-key", "kind": "api", "guidance": "Create a key in the Claude Console at console.anthropic.com. Anthropic bills its use to that key's account, not to a Claude plan.", "docsUrl": "https://code.claude.com/docs/en/agent-sdk/overview", "install": { "page": "https://code.claude.com/docs/en/setup" } }]
     },
     {
@@ -419,7 +419,8 @@
       "category": "agent",
       "description": "Google's coding agent in the terminal. AI Hub runs it through the Agent Client Protocol.",
       "evidence": { "executables": ["gemini"], "packages": ["@google/gemini-cli"], "configPaths": [".gemini/settings.json"] },
-      "routes": [{ "label": "Sign in with your Google account in Gemini CLI", "connectionName": "Gemini CLI", "method": "acp", "command": "gemini", "args": ["--acp"], "auth": "signin", "verified": false, "refused": "Google no longer allows this sign-in for personal Google accounts. Use Antigravity instead, on this same card.", "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://geminicli.com/docs/cli/acp-mode/", "install": { "npm": "@google/gemini-cli", "page": "https://geminicli.com/docs/get-started/installation/" }, "terms": { "source": "https://geminicli.com/docs/cli/acp-mode/", "checked": "2026-12-14" } }]
+      "routes": [{ "label": "Sign in with your Google account in Gemini CLI", "connectionName": "Gemini CLI", "method": "acp", "command": "gemini", "args": ["--acp"], "auth": "signin", "verified": false, "guidance": "Needs this agent's command-line program, which the scan did not find. Install it with the guide linked here, then scan again.", "docsUrl": "https://geminicli.com/docs/cli/acp-mode/", "install": { "npm": "@google/gemini-cli", "page": "https://geminicli.com/docs/get-started/installation/" }, "terms": { "source": "https://geminicli.com/docs/get-started/authentication/", "checked": "2026-12-16" } }],
+      "laterRoutes": [{ "label": "Use Gemini CLI with your Gemini API key", "connectionName": "Gemini CLI (API key)", "method": "acp", "command": "gemini", "args": ["--acp"], "secretEnv": "GEMINI_API_KEY", "auth": "api-key", "kind": "api", "verified": true, "guidance": "Create a key in Google AI Studio (aistudio.google.com/app/apikey). AI Hub passes it to Gemini CLI as GEMINI_API_KEY.", "docsUrl": "https://geminicli.com/docs/get-started/authentication/", "install": { "npm": "@google/gemini-cli", "page": "https://geminicli.com/docs/get-started/installation/" }, "terms": { "source": "https://geminicli.com/docs/get-started/authentication/", "checked": "2026-12-16" } }]
     },
     {
       "id": "copilot-cli",
@@ -713,7 +714,7 @@
       "category": "desktop",
       "description": "Anthropic's desktop app. Its MCP servers are read from its config.",
       "evidence": { "apps": ["Claude"], "configPaths": ["Claude/claude_desktop_config.json"] },
-      "routes": [{ "label": "Use Claude Code or the API instead", "method": "claude-code", "auth": "manual", "guidance": "The desktop app has no local API. Connect Claude with your Anthropic API key instead, through Claude Code or the API on this card; its MCP servers are listed separately.", "terms": { "source": "https://code.claude.com/docs/en/agent-sdk/overview", "checked": "2026-12-14" } }]
+      "routes": [{ "label": "Use Claude Code or the API instead", "method": "claude-code", "auth": "manual", "guidance": "The desktop app has no local API. Connect Claude through Claude Code on this card, with your Claude subscription or your Anthropic API key, or through the API; its MCP servers are listed separately.", "terms": { "source": "https://code.claude.com/docs/en/agent-sdk/overview", "checked": "2026-12-14" } }]
     },
     {
       "id": "copilot-desktop",
