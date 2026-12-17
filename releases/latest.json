@@ -1,27 +1,27 @@
 {
-  "version": "0.2.15",
-  "createdAt": "2026-10-23T00:23:58.511Z",
-  "commit": "9032fa1e5d66fe175c37d7cd4a0afd576c076355",
+  "version": "0.2.16",
+  "createdAt": "2026-12-17T00:16:29.020Z",
+  "commit": "26a3dcfea7e9d6c1937b5cf1fa993aba0bf31125",
   "node": "24.21.0",
-  "zip": "ai-hub-0.2.15-win32-x64.zip",
-  "size": 205218573,
-  "sha256": "2a6990746c4e96ae6500dd16ceb981d6f8034c1871630ab0a67eb90d439ae6dd",
-  "url": "https://github.com/leosalexander-hash/ai-hub-published/releases/tag/v0.2.15",
+  "zip": "ai-hub-0.2.16-win32-x64.zip",
+  "size": 205930224,
+  "sha256": "f98a80fcce186571621d2581b8b20078d5edd46a5c453f7681bbfedc5b2af576",
+  "url": "https://github.com/leosalexander-hash/ai-hub-published/releases/tag/v0.2.16",
   "packages": {
     "win32-x64": {
-      "zip": "ai-hub-0.2.15-win32-x64.zip",
-      "size": 205218573,
-      "sha256": "2a6990746c4e96ae6500dd16ceb981d6f8034c1871630ab0a67eb90d439ae6dd"
+      "zip": "ai-hub-0.2.16-win32-x64.zip",
+      "size": 205930224,
+      "sha256": "f98a80fcce186571621d2581b8b20078d5edd46a5c453f7681bbfedc5b2af576"
     },
     "darwin-arm64": {
-      "zip": "ai-hub-0.2.15-darwin-arm64.zip",
-      "size": 197306093,
-      "sha256": "15645337028ddf417eafda5b10714dc45807cb2888e3295304633b894d5fa3aa"
+      "zip": "ai-hub-0.2.16-darwin-arm64.zip",
+      "size": 198025093,
+      "sha256": "33ea413eda1fb89d13fcb10f9da7677d2705101fe1d476e765e5f68380bcf863"
     },
     "linux-x64": {
-      "zip": "ai-hub-0.2.15-linux-x64.zip",
-      "size": 213672108,
-      "sha256": "624f7773ccf47727f9e5ad95aa258f5037e48de15ad15b416310ab734c2ecd5a"
+      "zip": "ai-hub-0.2.16-linux-x64.zip",
+      "size": 214390572,
+      "sha256": "ce42ca61bd1b75000bdc0465d18c5ab8bc0c561af886fb0d352d5da44f4afe19"
     }
   }
 }

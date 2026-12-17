@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16.1",
+  "version": "2026-12-16.2",
   "note": "Known AI platforms with the evidence that reveals them on a machine and the route to connect each one. Adding a platform is a change to this file. Routes with verified=false are written from vendor documentation and have not been exercised through AI Hub yet; the card says so. Values of keys are never read by the scanner; only variable names.",
   "vendors": [
     { "id": "anthropic", "name": "Claude", "company": "Anthropic" },
@@ -399,7 +399,7 @@
       "description": "Anthropic's coding agent. AI Hub runs it through the Agent SDK with your Claude subscription or your Anthropic API key.",
       "installFolders": {"win32": ["{HOME}/.local/bin"], "darwin": ["{HOME}/.local/bin"], "linux": ["{HOME}/.local/bin"]},
       "evidence": { "executables": ["claude"], "packages": ["@anthropic-ai/claude-code"], "configPaths": [".claude.json", ".claude/settings.json"] },
-      "routes": [{ "label": "Sign in with your Claude subscription", "method": "claude-code", "auth": "signin", "verified": true, "refused": "Needs Claude Code on this computer and an updated version of this app, which opens Claude Code's own sign-in window.", "install": { "page": "https://code.claude.com/docs/en/setup" }, "terms": { "source": "https://code.claude.com/docs/en/legal-and-compliance", "checked": "2026-12-16" } }],
+      "routes": [{ "label": "Sign in with your Claude subscription", "method": "claude-code", "auth": "signin", "verified": true, "refused": "Needs Claude Code on this computer and an updated version of this app, which opens Claude Code's own sign-in window.", "refusedWithout": "claude-code-window-signin", "install": { "page": "https://code.claude.com/docs/en/setup" }, "terms": { "source": "https://code.claude.com/docs/en/legal-and-compliance", "checked": "2026-12-16" } }],
       "laterRoutes": [{ "label": "Use Claude Code with your Anthropic API key", "connectionName": "Claude Code (API key)", "method": "claude-code", "auth": "api-key", "kind": "api", "guidance": "Create a key in the Claude Console at console.anthropic.com. Anthropic bills its use to that key's account, not to a Claude plan.", "docsUrl": "https://code.claude.com/docs/en/agent-sdk/overview", "install": { "page": "https://code.claude.com/docs/en/setup" } }]
     },
     {
